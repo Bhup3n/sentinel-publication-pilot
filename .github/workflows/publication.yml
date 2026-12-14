@@ -19,4 +19,6 @@ jobs:
       - name: Regression
         run: node test.mjs
       - name: CI
-        run: node --check src/publication/coverage.ts && git diff --exit-code
+        run: |
+          node --input-type=module -e "import {blocked} from './src/publication/coverage.ts'; if (blocked(27) !== true) process.exit(1)"
+          git diff --exit-code
